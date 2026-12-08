@@ -1,0 +1,659 @@
+/* ==========================================================
+   PORTFÓLIO PESSOAL - Giovanni Viecelli
+   Tema escuro e minimalista, cor principal azul
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. FONTES PERSONALIZADAS (@font-face)
+   Arquivos locais na pasta fonts/
+   ---------------------------------------------------------- */
+@font-face {
+  font-family: "Inter Local";
+  src: url("../fonts/Inter-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter Local";
+  src: url("../fonts/Inter-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* ----------------------------------------------------------
+   2. VARIÁVEIS DE COR
+   Mesma paleta em hexadecimal, RGB e RGBA
+   ---------------------------------------------------------- */
+:root {
+  --fundo: #0b0f19;                        /* hexadecimal */
+  --superficie: #121a2b;                   /* hexadecimal */
+  --azul: #3b82f6;                         /* hexadecimal */
+  --azul-claro: #60a5fa;                   /* hexadecimal */
+  --azul-escuro: #1d4ed8;                  /* hexadecimal */
+  --texto: rgb(229, 231, 235);             /* RGB */
+  --texto-suave: rgb(148, 163, 184);       /* RGB */
+  --brilho: rgba(59, 130, 246, 0.35);      /* RGBA */
+  --linha: rgba(148, 163, 184, 0.18);      /* RGBA */
+  --fonte: "Inter Local", "Segoe UI", Arial, sans-serif;
+}
+
+
+/* ----------------------------------------------------------
+   3. BASE (seletor de elemento e seletor agrupado)
+   ---------------------------------------------------------- */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--texto);
+  background-color: var(--fundo);
+}
+
+/* Seletor agrupado: títulos compartilham o mesmo estilo */
+h1, h2, h3 {
+  margin: 0 0 0.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+h1 { font-size: clamp(2.4rem, 6vw, 4rem); }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.25rem; }
+
+p {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--azul-claro);
+  text-decoration: none;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+
+/* ----------------------------------------------------------
+   4. CABEÇALHO E MENU
+   Transition nos links do menu
+   ---------------------------------------------------------- */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 5%;
+  background-color: rgba(11, 15, 25, 0.88);
+  border-bottom: 1px solid var(--linha);
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.logo span {
+  color: var(--azul);
+}
+
+.menu {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.menu a {
+  position: relative;
+  padding: 0.25rem 0;
+  color: var(--texto-suave);
+  transition: color 0.3s ease, transform 0.3s ease;
+}
+
+/* Linha animada embaixo do link (pseudo-elemento) */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--azul);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.menu a:hover {
+  color: var(--texto);
+  transform: translateY(-2px);
+}
+
+.menu a:hover::after {
+  transform: scaleX(1);
+}
+
+
+/* ----------------------------------------------------------
+   5. HERO
+   Múltiplos backgrounds + linear-gradient (gradiente 1)
+   ---------------------------------------------------------- */
+#inicio {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 3rem;
+  min-height: 85vh;
+  padding: 4rem 5%;
+
+  /* Quatro camadas de fundo, da mais acima para a mais abaixo */
+  background:
+    url("../images/grade.svg"),
+    radial-gradient(circle at 85% 20%, rgba(59, 130, 246, 0.3), transparent 45%),
+    linear-gradient(135deg, #0b0f19 0%, #0f1c3a 60%, #1d4ed8 140%),
+    #0b0f19;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+}
+
+.hero-ola {
+  margin-bottom: 0.25rem;
+  color: var(--azul-claro);
+  font-weight: 700;
+}
+
+/* Animação de entrada (animation 1) */
+.hero-texto {
+  animation: aparecer 0.9s ease-out both;
+}
+
+.hero-cargo {
+  font-size: 1.25rem;
+  color: var(--texto);
+}
+
+.hero-texto > p:last-of-type {
+  max-width: 34rem;
+  color: var(--texto-suave);
+}
+
+.hero-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+
+/* ----------------------------------------------------------
+   6. TERMINAL DECORATIVO
+   Transformações 2D: rotate, translate e scale
+   Animation 2: flutuando
+   ---------------------------------------------------------- */
+.terminal {
+  margin: 0;
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-family: "DejaVu Sans Mono", Consolas, monospace;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px var(--brilho);
+  transform: rotate(-3deg);
+  animation: flutuar 5s ease-in-out infinite;
+  transition: transform 0.4s ease;
+}
+
+.terminal:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+.c-azul  { color: var(--azul-claro); }
+.c-verde { color: #86efac; }
+
+
+/* ----------------------------------------------------------
+   7. BOTÕES
+   Gradiente 2 (botão), transition, transform
+   ---------------------------------------------------------- */
+.botao {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  background-image: linear-gradient(135deg, var(--azul), var(--azul-escuro));
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.botao:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 20px var(--brilho);
+  filter: brightness(1.15);
+}
+
+.botao:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Botão de contorno: usa currentColor e border-image */
+.botao-borda {
+  color: var(--azul-claro);
+  background-image: none;
+  background-color: transparent;
+  border: 2px solid currentColor;
+}
+
+.botao-imprimir {
+  color: var(--texto-suave);
+  background-image: none;
+  background-color: transparent;
+  border: 2px solid transparent;
+  border-image: linear-gradient(135deg, var(--azul), var(--azul-claro)) 1;
+}
+
+.botao-pequeno {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+
+/* ----------------------------------------------------------
+   8. SEÇÕES GERAIS
+   ---------------------------------------------------------- */
+.secao {
+  padding: 5rem 5%;
+}
+
+.secao h2 {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.secao h2::before {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 4px;
+  margin-bottom: 0.75rem;
+  border-radius: 2px;
+  background-color: var(--azul);
+}
+
+.secao-destaque {
+  background-color: var(--superficie);
+}
+
+
+/* ----------------------------------------------------------
+   9. SOBRE MIM
+   CSS Columns: column-count e column-gap
+   ---------------------------------------------------------- */
+.sobre-colunas {
+  column-count: 2;
+  column-gap: 3rem;
+  max-width: 62rem;
+  color: var(--texto-suave);
+}
+
+.sobre-colunas p {
+  break-inside: avoid;
+}
+
+/* Seletor avançado: primeira letra do primeiro parágrafo */
+.sobre-colunas p:first-child::first-letter {
+  float: left;
+  margin-right: 0.4rem;
+  font-size: 3rem;
+  line-height: 0.9;
+  font-weight: 700;
+  color: var(--azul);
+}
+
+
+/* ----------------------------------------------------------
+   10. CARDS DE PROJETOS
+   ---------------------------------------------------------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  overflow: hidden;
+  background-color: var(--fundo);
+  border: 1px solid var(--linha);
+  border-radius: 12px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card-corpo {
+  padding: 1.5rem;
+}
+
+.card-corpo p {
+  color: var(--texto-suave);
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: var(--azul);
+  box-shadow: 0 16px 40px var(--brilho);
+}
+
+.card:hover img {
+  transform: scale(1.06);
+}
+
+/* Etiquetas de tecnologia (seletor filho + currentColor) */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tags > li {
+  padding: 0.15rem 0.7rem;
+  font-size: 0.8rem;
+  color: var(--azul-claro);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+}
+
+
+/* ----------------------------------------------------------
+   11. HABILIDADES
+   ---------------------------------------------------------- */
+.habilidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.habilidade {
+  padding: 0.6rem 1.4rem;
+  color: var(--texto);
+  background-color: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  transition: transform 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.habilidade:hover {
+  color: var(--azul-claro);
+  border-color: currentColor;
+  transform: translateY(-4px) rotate(-2deg);
+}
+
+/* Seletor avançado: itens pares e ímpares com leve diferença */
+.habilidade:nth-child(even):hover {
+  transform: translateY(-4px) rotate(2deg);
+}
+
+
+/* ----------------------------------------------------------
+   12. INTERESSES PESSOAIS
+   Border-image em cards especiais
+   ---------------------------------------------------------- */
+.cards-interesses {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.interesse {
+  padding: 1.75rem;
+  background-color: var(--fundo);
+  border: 3px solid transparent;
+  border-image: linear-gradient(135deg, var(--azul), transparent 70%, var(--azul-claro)) 1;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.interesse p {
+  margin-bottom: 0;
+  color: var(--texto-suave);
+}
+
+.interesse:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 12px 30px var(--brilho);
+}
+
+
+/* ----------------------------------------------------------
+   13. CONTATO
+   ---------------------------------------------------------- */
+.contato-texto {
+  max-width: 36rem;
+  color: var(--texto-suave);
+}
+
+.redes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Seletor avançado de atributo: links que abrem em nova aba */
+a[target="_blank"]::after {
+  content: " \2197";
+}
+
+
+/* ----------------------------------------------------------
+   14. RODAPÉ
+   Gradiente 3 (rodapé)
+   ---------------------------------------------------------- */
+.rodape {
+  padding: 2rem 5%;
+  text-align: center;
+  color: var(--texto-suave);
+  background-image: linear-gradient(90deg, #0b0f19, #13264f, #0b0f19);
+  border-top: 1px solid var(--linha);
+}
+
+.rodape p {
+  margin: 0;
+}
+
+
+/* ----------------------------------------------------------
+   15. ANIMAÇÕES (@keyframes)
+   ---------------------------------------------------------- */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes flutuar {
+  0%, 100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -14px;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   16. RESPONSIVIDADE
+   ---------------------------------------------------------- */
+@media (max-width: 900px) {
+  #inicio {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .sobre-colunas {
+    column-count: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .topo {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+
+  .secao {
+    padding: 3.5rem 6%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   17. ESTILO PARA IMPRESSÃO (Paged Media)
+   @page define o formato e as margens da folha
+   ---------------------------------------------------------- */
+@page {
+  size: A4 portrait;
+  margin: 2cm;
+}
+
+@media print {
+  /* Fundo branco e texto preto para economizar tinta e facilitar a leitura */
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #000000;
+    background: #ffffff;
+  }
+
+  h1, h2, h3 {
+    color: #000000;
+    break-after: avoid;
+  }
+
+  p, .tags > li, .habilidade {
+    color: #000000;
+  }
+
+  /* Oculta menu, botões, terminal decorativo e fundos */
+  .topo,
+  .botao,
+  .terminal,
+  .hero-botoes,
+  .redes {
+    display: none;
+  }
+
+  #inicio,
+  .secao,
+  .secao-destaque,
+  .rodape {
+    min-height: 0;
+    padding: 0.5cm 0;
+    background: none;
+  }
+
+  #inicio {
+    display: block;
+  }
+
+  /* Remove animações, transformações e sombras */
+  * {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+
+  .sobre-colunas {
+    column-count: 1;
+  }
+
+  .sobre-colunas p:first-child::first-letter {
+    float: none;
+    font-size: inherit;
+    color: inherit;
+  }
+
+  .cards {
+    display: block;
+  }
+
+  .card,
+  .interesse,
+  .habilidade {
+    margin-bottom: 0.5cm;
+    background: none;
+    border: 1px solid #999999;
+    border-image: none;
+    break-inside: avoid;
+  }
+
+  .card img {
+    display: none;
+  }
+
+  /* Mostra o endereço dos links na versão impressa */
+  a {
+    color: #000000;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 9pt;
+  }
+
+  .rodape {
+    color: #000000;
+    border-top: 1px solid #999999;
+  }
+}

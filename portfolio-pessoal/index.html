@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio pessoal de Giovanni Viecelli, estudante de Desenvolvimento de Sistemas">
+  <title>Giovanni Viecelli | Portfólio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <a class="logo" href="#inicio">giovanni<span>.dev</span></a>
+    <nav class="menu" aria-label="Menu principal">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#habilidades">Habilidades</a>
+      <a href="#interesses">Interesses</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="hero">
+      <div class="hero-texto">
+        <p class="hero-ola">Olá, eu sou</p>
+        <h1>Giovanni Viecelli</h1>
+        <p class="hero-cargo">Estudante de Desenvolvimento de Sistemas</p>
+        <p>Crio sistemas web com PHP e banco de dados, e estou aprendendo a deixar as interfaces cada vez mais limpas e organizadas.</p>
+        <div class="hero-botoes">
+          <a class="botao" href="#projetos">Ver projetos</a>
+          <a class="botao botao-borda" href="#contato">Contato</a>
+          <button class="botao botao-imprimir" type="button" onclick="window.print()">Imprimir / PDF</button>
+        </div>
+      </div>
+
+      <pre class="terminal" aria-label="Resumo em formato de código"><code><span class="c-azul">const</span> dev = {
+  nome: <span class="c-verde">"Giovanni"</span>,
+  cidade: <span class="c-verde">"Americana, SP"</span>,
+  curso: <span class="c-verde">"Desenvolvimento de Sistemas"</span>,
+  foco: [<span class="c-verde">"PHP"</span>, <span class="c-verde">"SQL"</span>, <span class="c-verde">"CSS"</span>]
+};</code></pre>
+    </section>
+
+    <section id="sobre" class="secao">
+      <h2>Sobre mim</h2>
+      <div class="sobre-colunas">
+        <p>Sou de Americana, interior de São Paulo, e estudo Desenvolvimento de Sistemas. Gosto de transformar ideias em aplicações que funcionam de verdade, do banco de dados até a tela que o usuário enxerga.</p>
+        <p>Durante o curso aprendi a desenvolver sistemas em PHP com PostgreSQL, incluindo login, cadastro e controle de dados. Agora estou aprofundando a parte visual com HTML e CSS para entregar interfaces mais bem acabadas.</p>
+        <p>Meu objetivo é conseguir uma primeira oportunidade na área de tecnologia, continuar evoluindo como desenvolvedor e participar de projetos reais, aprendendo com quem já tem mais experiência.</p>
+      </div>
+    </section>
+
+    <section id="projetos" class="secao secao-destaque">
+      <h2>Projetos</h2>
+      <div class="cards">
+
+        <article class="card">
+          <img src="images/projeto-gisburguer.svg" alt="Ilustração do projeto Gisburguer, sistema para hamburgueria">
+          <div class="card-corpo">
+            <h3>Gisburguer</h3>
+            <p>Sistema web para uma hamburgueria: clientes fazem cadastro e login, visualizam lanches e fazem pedidos. Inclui CRUD de lanches e pedidos e um cardápio público com fotos.</p>
+            <ul class="tags">
+              <li>PHP</li>
+              <li>PostgreSQL</li>
+              <li>PDO</li>
+              <li>CSS</li>
+            </ul>
+            <a class="botao botao-pequeno" href="https://github.com/GiovanniViecelli/hamburgueria-gisburguer" target="_blank" rel="noopener">Ver repositório</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="images/projeto-portfolio.svg" alt="Ilustração de uma página de portfólio">
+          <div class="card-corpo">
+            <h3>Portfólio pessoal</h3>
+            <p>Este site, desenvolvido como projeto integrador de CSS. Tem layout responsivo, animações, transições e uma versão preparada para impressão.</p>
+            <ul class="tags">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+            <a class="botao botao-pequeno" href="#inicio">Você está aqui</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="habilidades" class="secao">
+      <h2>Habilidades</h2>
+      <ul class="habilidades">
+        <li class="habilidade">HTML5</li>
+        <li class="habilidade">CSS3</li>
+        <li class="habilidade">PHP</li>
+        <li class="habilidade">PostgreSQL</li>
+        <li class="habilidade">SQL</li>
+        <li class="habilidade">Git e GitHub</li>
+      </ul>
+    </section>
+
+    <section id="interesses" class="secao secao-destaque">
+      <h2>Interesses pessoais</h2>
+      <div class="cards cards-interesses">
+        <article class="interesse">
+          <h3>Invencível</h3>
+          <p>Série animada de super-heróis com ação intensa e uma história que vai além da luta. Uma das minhas favoritas.</p>
+        </article>
+        <article class="interesse">
+          <h3>The Mentalist</h3>
+          <p>Série policial em que a observação e o raciocínio rápido resolvem os casos. Gosto de acompanhar como cada pista se encaixa.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contato" class="secao">
+      <h2>Contato</h2>
+      <p class="contato-texto">Quer ver mais do meu trabalho ou conversar sobre uma oportunidade? Me encontre no GitHub.</p>
+      <div class="redes">
+        <a class="botao" href="https://github.com/GiovanniViecelli" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rodape">
+    <p>&copy; 2026 Giovanni Viecelli. Projeto Integrador de Desenvolvimento de Sistemas.</p>
+  </footer>
+
+</body>
+</html>
